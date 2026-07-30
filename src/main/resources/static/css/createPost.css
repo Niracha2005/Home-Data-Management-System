@@ -1,0 +1,158 @@
+@charset "UTF-8";
+/* Custom styles with light blue theme */
+:root{
+  --cream:#efe7d7;            /* navbar / header / footer bg โทนอุ่น */
+  --bg:#f7f3ea;               /* พื้นหลังเพจ */
+  --card:#fffdfa;             /* กล่อง/การ์ด */
+  --ink:#2e2a24;              /* หัวข้อ */
+  --ink-2:#4b463f;            /* ตัวอักษรเนื้อหา */
+  --muted:#7b746b;            /* ตัวอักษรรอง */
+  --accent:#8b5e34;           /* caramel primary */
+  --accent-2:#6f4726;         /* caramel เข้ม */
+  --accent-3:#c49a6c;         /* ไฮไลต์อุ่น */
+  --border:rgba(77,56,34,.12); /* เส้นขอบบาง ๆ */
+  --shadow-light:rgba(0,0,0,.05);
+  --shadow-medium:rgba(0,0,0,.12);
+}
+
+/* พื้นหลังเพจ */
+body{
+  font-family:"Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  margin:0; padding:0; min-height:100vh; color:var(--ink-2);
+  background:
+    radial-gradient(1200px 600px at -20% -10%, rgba(139,94,52,.06), transparent 60%),
+    radial-gradient(900px 500px at 120% 110%, rgba(139,94,52,.06), transparent 60%),
+    var(--bg);
+}
+
+/* กล่องหลัก */
+.container{
+  max-width:700px; margin:40px auto; background:var(--card);
+  padding:26px; border-radius:16px;
+  border:1px solid var(--border);
+  box-shadow:0 12px 28px var(--shadow-light);
+}
+
+/* ส่วนหัวหน้า */
+.page-header{
+  background:var(--cream);
+  color:var(--ink);
+  padding:22px;
+  border-radius:14px;
+  margin-bottom:24px;
+  border:1px solid var(--border);
+  box-shadow:0 6px 16px var(--shadow-light);
+  position:relative; overflow:hidden; text-align:center;
+}
+.page-header::before{
+  content:""; position:absolute; inset:0; pointer-events:none;
+  background:
+    linear-gradient(135deg, rgba(196,154,108,.20), rgba(139,94,52,.12));
+  mix-blend-mode:multiply;
+}
+.page-header h2{ margin:0; font-weight:800; letter-spacing:.3px }
+
+/* ปุ่มย้อนกลับ */
+.btn-back{
+  display:inline-block; margin-bottom:20px; text-decoration:none; color:#fff;
+  background:linear-gradient(90deg,var(--accent),var(--accent-2));
+  border:none; border-radius:10px; padding:10px 18px; font-weight:700;
+  box-shadow:0 6px 16px rgba(139,94,52,.25); transition:.2s;
+}
+.btn-back:hover{ filter:brightness(.98); color:#fff }
+
+/* ป้ายกำกับฟิลด์ */
+label{
+  font-weight:700; color:var(--ink); margin-top:14px; display:block;
+}
+
+/* ช่องกรอก / select / textarea */
+input[type="text"],
+input[type="number"],
+select, textarea{
+  width:100%; padding:12px 14px; margin-top:8px;
+  border:1px solid var(--border); border-radius:10px; background:#fffefb;
+  color:var(--ink-2); transition:border-color .2s, box-shadow .2s, background .2s;
+  box-sizing:border-box;
+}
+input:focus, textarea:focus, select:focus{
+  background:#fff; border-color:var(--accent-3);
+  box-shadow:0 0 0 .25rem rgba(196,154,108,.25); outline:none;
+}
+textarea{ resize:vertical; min-height:120px }
+
+/* อัปโหลดไฟล์เดี่ยว */
+input[type="file"]{
+  margin-top:8px; padding:10px;
+  border:2px dashed var(--border); border-radius:10px;
+  background:#fffefb; transition:.2s;
+}
+input[type="file"]:hover{
+  border-color:var(--accent-3); background:#fff;
+}
+
+/* ปุ่มส่งฟอร์ม */
+.btn-submit{
+  margin-top:24px; width:100%; padding:14px;
+  border:none; border-radius:10px; cursor:pointer;
+  background:linear-gradient(90deg,var(--accent),var(--accent-2));
+  color:#fff; font-size:16px; font-weight:800; letter-spacing:.2px;
+  box-shadow:0 8px 18px rgba(139,94,52,.28); transition:.2s;
+}
+.btn-submit:hover{ filter:brightness(.98) }
+
+/* ข้อความแจ้งเตือน */
+.message{
+  text-align:center; padding:14px 16px; border-radius:12px; margin-bottom:18px;
+  border:1px solid var(--border); box-shadow:0 4px 8px var(--shadow-light);
+  background:#fff; color:var(--ink-2);
+}
+.message.error{
+  background:rgba(231,76,60,.08); color:#b23b2a; border-left:4px solid #e74c3c;
+}
+.message.success{
+  background:rgba(39,174,96,.08); color:#1f8d52; border-left:4px solid #27ae60;
+}
+
+/* layout ชุดย่อย */
+.form-group{ margin-bottom:18px }
+.file-upload-info{ font-size:.86rem; color:var(--muted); margin-top:6px }
+
+.address-row{ display:flex; gap:14px; margin-bottom:14px }
+.address-row .form-group{ flex:1; margin-bottom:0 }
+
+/* อัปโหลดหลายไฟล์ */
+.upload-section{
+  border:2px dashed var(--border);
+  border-radius:12px; padding:18px; margin-bottom:18px; background:var(--card);
+}
+.upload-section h5{ color:var(--accent-2); margin:0 0 12px 0; font-weight:800 }
+
+.image-preview{ display:flex; flex-wrap:wrap; gap:10px; margin-top:12px }
+.preview-item{
+  position:relative; width:100px; height:100px; border-radius:10px; overflow:hidden;
+  border:2px solid var(--accent-3); background:#fff;
+}
+.preview-item img{ width:100%; height:100%; object-fit:cover }
+.preview-item .remove-btn{
+  position:absolute; top:6px; right:6px; width:22px; height:22px;
+  border:none; border-radius:50%; font-size:12px; cursor:pointer;
+  background:rgba(231,76,60,.9); color:#fff;
+}
+
+/* Badge ประเภทรูปภาพ */
+.badge-main{ background:var(--accent-2); color:#fff }
+.badge-thumbnail{ background:var(--accent); color:#fff }
+.badge-additional{ background:var(--accent-3); color:#2b2117 }
+
+/* เอฟเฟกต์พื้นหลังนุ่ม ๆ */
+body::before{
+  content:""; position:fixed; inset:0; pointer-events:none; z-index:-1;
+  background:
+    radial-gradient(circle at 20% 80%, rgba(196,154,108,.22) 0%, transparent 52%),
+    radial-gradient(circle at 80% 20%, rgba(139,94,52,.16) 0%, transparent 52%),
+    radial-gradient(circle at 50% 50%, rgba(239,231,215,.25) 0%, transparent 55%);
+}
+
+/* เครื่องหมาย required */
+.required::after{ content:" *"; color:#e74c3c }

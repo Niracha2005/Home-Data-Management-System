@@ -1,0 +1,199 @@
+@charset "UTF-8";
+/* Custom styles with professional blue theme - Same as other pages */
+    :root{
+  --cream:#efe7d7;            /* navbar / footer */
+  --bg:#f7f3ea;               /* page background */
+  --card:#fffdfa;             /* card/panel background */
+  --ink:#2e2a24;              /* headings */
+  --ink-2:#4b463f;            /* body text */
+  --muted:#7b746b;            /* secondary text */
+  --accent:#8b5e34;           /* caramel primary */
+  --accent-2:#6f4726;         /* darker */
+  --accent-3:#c49a6c;         /* warm highlight */
+  --border:rgba(77,56,34,.12);
+  --shadow-light:rgba(0,0,0,.05);
+  --shadow-medium:rgba(0,0,0,.12);
+  --success-color:#2e7d32;
+  --danger-color:#b23b2a;
+}
+ 
+/* =================== Layout Base =================== */
+body{
+  background:
+    radial-gradient(1200px 600px at -20% -10%, rgba(139,94,52,.06), transparent 60%),
+    radial-gradient(900px 500px at 120% 110%, rgba(139,94,52,.06), transparent 60%),
+    var(--bg);
+  font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color:var(--ink-2);
+  min-height:100vh;
+  margin:0; padding:0;
+}
+ 
+.page-shell{
+  display:grid; place-items:center;
+  min-height:100vh;
+  padding:clamp(12px, 4vh, 40px);
+}
+ 
+/* =================== Register Card =================== */
+.register-container{
+  width:min(92vw,560px);
+  background:var(--card);
+  border-radius:18px;
+  box-shadow:0 14px 38px var(--shadow-medium);
+  padding:clamp(24px, 3vh, 40px) clamp(20px, 2.5vh, 32px);
+  border:1px solid var(--border);
+  margin-block:clamp(16px,6vh,48px);
+}
+ 
+/* =================== Header =================== */
+.page-header{
+  text-align:center;
+  margin-bottom:22px;
+  padding-bottom:16px;
+  border-bottom:3px solid var(--accent);
+}
+.page-title{
+  font-size:2.1rem;
+  font-weight:700;
+  color:var(--accent-2);
+  margin:0 0 8px 0;
+}
+.page-title i{ color:var(--accent); margin-right:12px; }
+.page-subtitle{ color:var(--muted); font-size:1.05rem; margin:0; }
+ 
+/* =================== Form =================== */
+.register-form{
+  background:var(--cream);
+  padding:22px;
+  border-radius:15px;
+  margin-bottom:22px;
+  box-shadow:0 5px 15px var(--shadow-light);
+  border:2px solid var(--border);
+}
+.form-group{ margin-bottom:18px; }
+.form-label{
+  font-weight:600;
+  color:var(--ink);
+  margin-bottom:8px;
+  display:block;
+}
+ 
+.input-with-icon{ position:relative; }
+.input-with-icon i{
+  position:absolute;
+  left:14px; top:50%;
+  transform:translateY(-50%);
+  color:var(--accent);
+  font-size:1.1rem;
+}
+.input-with-icon .form-control{ padding-left:44px; }
+ 
+.form-control{
+  border:1.8px solid var(--border);
+  border-radius:12px;
+  padding:12px 15px;
+  background:#fff;
+  color:var(--ink-2);
+  font-size:.96rem;
+  transition:border-color .25s ease, box-shadow .25s ease;
+  width:100%;
+}
+.form-control:focus{
+  border-color:var(--accent-3);
+  box-shadow:0 0 0 3px rgba(196,154,108,.25);
+}
+ 
+/* =================== 2 Columns =================== */
+.form-row{ display:flex; gap:14px; flex-wrap:wrap; }
+.form-row .form-group{ flex:1; }
+ 
+/* =================== Button =================== */
+.btn-primary{
+  background:linear-gradient(135deg,var(--accent),var(--accent-2));
+  border:none;
+  border-radius:12px;
+  padding:14px 22px;
+  font-weight:600;
+  color:#fff;
+  width:100%;
+  font-size:1.05rem;
+  margin-top:6px;
+  box-shadow:0 6px 18px rgba(139,94,52,.3);
+  transition:all .25s;
+}
+.btn-primary:hover{
+  filter:brightness(.98);
+  transform:translateY(-2px);
+  box-shadow:0 10px 24px rgba(139,94,52,.38);
+}
+ 
+/* =================== Link Section =================== */
+.login-link{
+  text-align:center;
+  margin-top:18px;
+  padding-top:18px;
+  border-top:1px solid var(--border);
+}
+.login-link a{
+  color:var(--accent);
+  text-decoration:none;
+  font-weight:600;
+  transition:color .2s;
+}
+.login-link a:hover{ color:var(--accent-2); text-decoration:underline; }
+ 
+/* =================== Alerts =================== */
+.alert{
+  border:none;
+  border-radius:12px;
+  padding:14px 18px;
+  margin-bottom:16px;
+  font-weight:500;
+}
+.alert-danger{
+  background-color:rgba(231,76,60,.08);
+  color:var(--danger-color);
+  border-left:4px solid var(--danger-color);
+}
+.alert-success{
+  background-color:rgba(46,125,50,.08);
+  color:var(--success-color);
+  border-left:4px solid var(--success-color);
+}
+ 
+/* =================== Password Strength =================== */
+.password-strength{ margin-top:6px; font-size:.86rem; }
+.strength-weak{ color:var(--danger-color); }
+.strength-medium{ color:#dba94f; }
+.strength-strong{ color:var(--success-color); }
+ 
+/* =================== Animation =================== */
+body::before{
+  content:"";
+  position:fixed; inset:0;
+  pointer-events:none;
+  z-index:-1;
+  background:
+    radial-gradient(circle at 10% 20%, rgba(196,154,108,.15) 0%, transparent 40%),
+    radial-gradient(circle at 90% 80%, rgba(139,94,52,.12) 0%, transparent 40%);
+  animation: float 8s ease-in-out infinite;
+}
+@keyframes float{
+  0%,100%{ transform:translateY(0) rotate(0); }
+  50%{ transform:translateY(-12px) rotate(.4deg); }
+}
+ 
+/* =================== Responsive =================== */
+@media (max-width:576px){
+  .register-container{ border-radius:16px; box-shadow:0 8px 18px var(--shadow-light); }
+  .page-title{ font-size:1.8rem; }
+  .register-form{ padding:18px; }
+  .form-row{ flex-direction:column; gap:0; }
+}
+.page-shell {
+    display: grid;
+    place-items: center;
+    min-height: 100vh;
+    background-color: var(--bg);
+}

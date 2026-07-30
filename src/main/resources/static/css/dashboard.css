@@ -1,0 +1,280 @@
+@charset "UTF-8";
+
+/* ================= Theme: Cream–Caramel ================= */
+:root {
+	--cream: #efe7d7;
+	--bg: #f7f3ea;
+	--card: #fffdfa;
+	--ink: #2e2a24;
+	--ink-2: #4b463f;
+	--muted: #7b746b;
+	--accent: #8b5e34;
+	--accent-2: #6f4726;
+	--accent-3: #c49a6c;
+	--purple: #8e44ad;
+	--green: #2ecc71;
+	--border: rgba(77, 56, 34, 0.12);
+	--shadow-light: rgba(0, 0, 0, 0.05);
+	--shadow-medium: rgba(0, 0, 0, 0.12);
+	/* Dashboard color helpers */
+	--dash-blue: #3498db; /* ผู้ใช้ทั้งหมด */
+	--dash-purple: #8e44ad; /* ประกาศทั้งหมด */
+	--dash-orange: #f39c12; /* รออนุมัติ */
+	--dash-green: #2ecc71; /* อนุมัติแล้ว */
+}
+
+/* ================= Base ================= */
+body {
+	background-color: var(--bg);
+	color: var(--ink-2);
+	font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+	line-height: 1.6;
+}
+
+/* ================= Sidebar ================= */
+/* สำหรับ Sidebar Panel */
+.sidebar {
+    height: 100vh; /* ใช้ความสูงเต็มหน้าจอ */
+    background: linear-gradient(180deg, var(--accent) 10%, var(--accent-2) 100%);
+    color: #fffdfa;
+    box-shadow: 2px 0 8px var(--shadow-medium);
+    position: sticky;
+    top: 0;
+}
+
+/* เพิ่มคำสั่งนี้เพื่อให้แถบ Panel ยืดไปตามเนื้อหา */
+#content {
+    padding-left: 250px; /* กำหนดให้เนื้อหามีช่องว่างทางด้านซ้ายสำหรับ Sidebar */
+}
+.sidebar .nav-link {
+	color: rgba(255, 255, 255, 0.85);
+	padding: 1rem 1.5rem;
+	font-weight: 500;
+	letter-spacing: 0.3px;
+	transition: all 0.3s ease;
+}
+
+.sidebar .nav-link.active, .sidebar .nav-link:hover {
+	color: #fff;
+	background-color: rgba(255, 255, 255, 0.12);
+	border-left: 4px solid var(--accent-3);
+	padding-left: calc(1.5rem - 4px);
+}
+
+/* ================= Dashboard Summary Cards ================= */
+.summary-card {
+	position: relative;
+	background: var(--card);
+	border: 1px solid var(--border);
+	border-radius: 16px;
+	box-shadow: 0 4px 10px var(--shadow-light);
+	padding: 20px;
+	text-align: center;
+	transition: all 0.3s ease;
+}
+
+.summary-card:hover {
+	transform: translateY(-4px);
+	box-shadow: 0 8px 18px var(--shadow-medium);
+}
+
+.summary-card h4 {
+	font-size: 1rem;
+	font-weight: 700;
+	color: var(--ink);
+	margin-bottom: 10px;
+}
+
+.summary-card .value {
+	font-size: 1.8rem;
+	font-weight: 700;
+}
+
+.summary-card .card-icon {
+	position: absolute;
+	right: 20px;
+	top: 20px;
+	font-size: 2rem;
+	opacity: 0.25;
+	color: var(--accent-3);
+}
+
+/* สีของแต่ละการ์ด */
+.summary-card.users {
+	border-top: 6px solid var(--dash-blue);
+}
+
+.summary-card.users h4, .summary-card.users .value, .summary-card.users .card-icon
+	{
+	color: var(--dash-blue);
+}
+
+.summary-card.listings {
+	border-top: 6px solid var(--dash-purple);
+}
+
+.summary-card.listings h4, .summary-card.listings .value, .summary-card.listings .card-icon
+	{
+	color: var(--dash-purple);
+}
+
+.summary-card.pending {
+	border-top: 6px solid var(--dash-orange);
+}
+
+.summary-card.pending h4, .summary-card.pending .value, .summary-card.pending .card-icon
+	{
+	color: var(--dash-orange);
+}
+
+.summary-card.approved {
+	border-top: 6px solid var(--dash-green);
+}
+
+.summary-card.approved h4, .summary-card.approved .value, .summary-card.approved .card-icon
+	{
+	color: var(--dash-green);
+}
+
+/* ================= Cards ================= */
+.card {
+	background: var(--card);
+	border: 1px solid var(--border);
+	border-radius: 12px;
+	box-shadow: 0 4px 10px var(--shadow-light);
+	transition: all 0.3s ease;
+}
+
+.card:hover {
+	box-shadow: 0 8px 18px var(--shadow-medium);
+	transform: translateY(-4px);
+}
+
+.card-body {
+	padding: 1.5rem;
+	color: var(--ink-2);
+}
+
+.card-icon {
+	font-size: 2rem;
+	opacity: 0.4;
+	color: var(--accent-3);
+}
+
+/* ================= Table Header (Black Modern Style) ================= */
+.table-header {
+	background: linear-gradient(90deg, #000000 0%, #2b2b2b 100%);
+	/* ดำ → เทาเข้ม */
+	color: #ffffff;
+	font-weight: 700;
+	padding: 14px 20px;
+	border-radius: 10px 10px 0 0;
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.1), 0 2px 6px
+		rgba(0, 0, 0, 0.25);
+}
+
+.table-header i {
+	font-size: 1.2rem;
+	color: #f0c674; /* ทองอ่อนให้ icon เด่นขึ้น */
+}
+
+/* ================= Table Thumbnails ================= */
+.house-thumb {
+	width: 80px;
+	height: 60px;
+	object-fit: cover;
+	border-radius: 8px;
+	border: 1px solid var(--border);
+	box-shadow: 0 2px 5px var(--shadow-light);
+	transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.house-thumb:hover {
+	transform: scale(1.08);
+	box-shadow: 0 4px 10px var(--shadow-medium);
+}
+
+/* ================= Buttons ================= */
+.btn {
+	border-radius: 8px;
+	font-weight: 600;
+	padding: 0.6rem 1.2rem;
+	transition: all 0.3s ease;
+}
+
+.btn-primary {
+	background: linear-gradient(90deg, var(--accent), var(--accent-2));
+	color: #fff;
+	border: none;
+	box-shadow: 0 4px 10px rgba(139, 94, 52, 0.25);
+}
+
+.btn-primary:hover {
+	filter: brightness(0.97);
+}
+
+.btn-outline-primary {
+	color: var(--accent);
+	border: 1px solid var(--accent);
+	background: transparent;
+}
+
+.btn-outline-primary:hover {
+	background: var(--accent);
+	color: #fff;
+}
+
+/* ================= Scrollbar ================= */
+::-webkit-scrollbar {
+	width: 8px;
+}
+
+::-webkit-scrollbar-track {
+	background: var(--cream);
+}
+
+::-webkit-scrollbar-thumb {
+	background-color: var(--accent-3);
+	border-radius: 10px;
+}
+
+/* ================= Utility ================= */
+.text-muted {
+	color: var(--muted);
+}
+
+/* ==== Dashboard Card Color Border Helpers (ถ้าใช้ร่วมกับ Bootstrap utilities) ==== */
+#content .border-start-primary {
+	border-left: .25rem solid var(--dash-blue) !important;
+}
+
+#content .text-primary, #content .border-start-primary i {
+	color: var(--dash-blue) !important;
+}
+
+#content .border-start-success {
+	border-left: .25rem solid var(--dash-purple) !important;
+}
+
+#content .text-success, #content .border-start-success i {
+	color: var(--dash-purple) !important;
+}
+
+#content .border-start-warning {
+	border-left: .25rem solid var(--dash-orange) !important;
+}
+
+#content .text-warning, #content .border-start-warning i {
+	color: var(--dash-orange) !important;
+}
+
+#content .border-start-info {
+	border-left: .25rem solid var(--dash-green) !important;
+}
+
+#content .text-info, #content .border-start-info i {
+	color: var(--dash-green) !important;
+}

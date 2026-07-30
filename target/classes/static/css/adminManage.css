@@ -1,0 +1,157 @@
+@charset "UTF-8";
+
+/* ================= Base Theme ================= */
+:root {
+--accent: #8b5e34; /* สีคาราเมลเข้ม */
+--accent-2: #6f4726; /* สีคาราเมลอ่อน */
+--accent-3: #c49a6c; /* สีคาราเมลประกายทอง */
+--card: #fffdfa; /* สีพื้นหลังของการ์ด */
+--border: rgba(77, 56, 34, 0.12); /* ขอบเบาๆ */
+--shadow-light: rgba(0, 0, 0, 0.05); /* เงาบาง */
+--shadow-medium: rgba(0, 0, 0, 0.15); /* เงาปานกลาง */
+}
+
+/* ================= Layout ================= */
+body {
+background-color: var(--bg);
+color: var(--ink-2);
+font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+line-height: 1.6;
+min-height: 100vh;
+}
+
+.container {
+background: var(--card);
+border-radius: 15px;
+box-shadow: 0 10px 30px var(--shadow-light);
+padding: 30px;
+margin: 30px auto;
+border: 1px solid var(--border);
+max-width: 1200px
+}
+
+/* ================= Header ================= */
+.page-header {
+background: linear-gradient(135deg, var(--accent-2), var(--accent)); /* gradient สีคาราเมล */
+color: #fffdfa;
+padding: 20px 25px;
+border-radius: 10px;
+margin-bottom: 25px;
+display: flex;
+align-items: center;
+justify-content: space-between;
+}
+
+.page-header h2 {
+margin: 0;
+font-weight: 700;
+flex: 1;
+}
+
+/* ปุ่มกลับสไตล์ใหม่ */
+
+.btn-caramel {
+    background: #f5e6d3; /* สีครีม */
+    color: #6f4726; /* สีคาราเมลเข้ม */
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    padding: 0.75rem 1.5rem;
+    box-shadow: 0 4px 12px rgba(139, 94, 52, 0.15);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    font-size: 0.95rem;
+    white-space: nowrap;
+}
+
+.btn-caramel:hover {
+    background: #e0d1b8; /* สีครีมเข้มขึ้นเมื่อเลื่อนเมาส์ */
+    transform: translateY(-3px);
+    box-shadow: 0 8px 16px rgba(139, 94, 52, 0.35);
+}
+
+.btn-caramel:active {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(139, 94, 52, 0.25);
+}
+
+.btn-caramel::before {
+content: '';
+font-size: 1.1rem;
+}
+
+.back-btn-container {
+    position: absolute;
+    right: 25px; /* ขยับปุ่มไปทางขวา */
+    top: 50%; /* ให้ปุ่มอยู่กลางในแนวตั้ง */
+    transform: translateY(-50%);
+}
+/* ================= Filter Bar ================= */
+.filter-bar {
+display: flex;
+align-items: center;
+justify-content: flex-start;
+gap: 10px;
+margin-bottom: 15px;
+}
+
+.filter-bar select {
+max-width: 300px;
+}
+
+/* ================= Table ================= */
+.table {
+background: var(--card);
+border-radius: 10px;
+overflow: hidden;
+box-shadow: 0 4px 6px var(--shadow-light);
+}
+
+.table-black {
+background: #000; /* สีดำของหัวตาราง */
+color: #fff; /* ตัวอักษรขาว */
+font-weight: 600;
+}
+
+.table-black th {
+padding: 14px 16px;
+text-transform: none;
+letter-spacing: 0.5px;
+border-bottom: 1px solid #fff; /* เส้นขาว */
+}
+
+/* ================= Status Badge ================= */
+.status-badge {
+padding: 6px 12px;
+border-radius: 20px;
+font-size: 0.85rem;
+font-weight: 600;
+}
+
+.status-pending {
+background: #fff3cd;
+color: #856404;
+}
+
+.status-approved {
+background: #d4edda;
+color: #155724;
+}
+
+.status-rejected {
+background: #f8d7da;
+color: #721c24;
+}
+
+.status-rented {
+background: #fff3cd;
+color: #856404;
+}
+
+.status-sold {
+background: #f5c6cb;
+color: #721c24;
+}

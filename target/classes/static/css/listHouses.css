@@ -1,0 +1,742 @@
+@charset "UTF-8";
+/* Custom styles with professional blue theme */
+:root{
+  --cream:#efe7d7; --bg:#f7f3ea; --card:#fffdfa;
+  --ink:#2e2a24; --ink-2:#4b463f; --muted:#7b746b;
+  --accent:#8b5e34; --accent-2:#6f4726; --accent-3:#c49a6c;
+  --border:rgba(77,56,34,.12);
+  --shadow-light:rgba(0,0,0,.05); --shadow-medium:rgba(0,0,0,.12);
+}
+ 
+*{ box-sizing:border-box }
+ 
+/* ===== Page background ===== */
+body{
+  min-height:100vh; margin:0; padding:0;
+  font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background:
+    radial-gradient(1200px 600px at -20% -10%, rgba(139,94,52,.06), transparent 60%),
+    radial-gradient(900px 500px at 120% 110%, rgba(139,94,52,.06), transparent 60%),
+    var(--bg);
+  color:var(--ink-2);
+}
+ 
+/* ===== Navbar (เหมือน home.jsp) ===== */
+.navbar{
+  background:var(--cream) !important;
+  border-bottom:1px solid var(--border);
+  box-shadow:0 2px 12px var(--shadow-light);
+  padding:12px 0;
+}
+.navbar-brand{
+  font-weight:800; font-size:32px; letter-spacing:.3rem;
+  color:var(--ink) !important;
+}
+.navbar .nav-link{
+  color:var(--ink-2) !important; font-weight:600;
+  border-radius:8px; padding:1rem .9rem !important; transition:.2s;
+}
+.navbar .nav-link:hover{ background:rgba(0,0,0,.05) }
+.navbar .dropdown-menu{ border-radius:10px }
+ 
+/* ===== Layout ===== */
+.container{ max-width:1200px }
+.page-gap{ margin-top:18px } /* เว้นหายใจเล็กน้อย */
+ 
+/* ===== Search card (ยกมาจาก home.jsp) ===== */
+.search-card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:16px;
+  box-shadow:0 16px 35px var(--shadow-medium);
+  padding:18px;
+}
+.search-card .head{ display:flex; align-items:center; gap:10px; margin-bottom:10px }
+.search-card .title{ font-weight:800; font-size:1.05rem; color:var(--ink) }
+.search-card .form-label{ margin-bottom:.35rem; font-weight:700; color:var(--ink) }
+.search-card .form-select{
+  border:1px solid var(--border); border-radius:10px; height:38px;
+  padding:.45rem .75rem; background:#fffefb; color:var(--ink-2);
+}
+.search-card .form-select:focus{
+  border-color:var(--accent-3); box-shadow:0 0 0 3px rgba(196,154,108,.25);
+}
+.search-card .actions{ display:flex; justify-content:flex-end }
+ 
+/* ปุ่มค้นหาโทนคาราเมล */
+.btn-search{
+  background:linear-gradient(90deg,var(--accent),var(--accent-2));
+  color:#fff; border:none; border-radius:10px;
+  padding:.6rem 1.1rem; font-weight:800;
+  box-shadow:0 6px 16px rgba(139,94,52,.25);
+}
+.btn-search:hover{ filter:brightness(.98); color:#fff }
+ 
+/* ปุ่มหลักทั่วไป (สำรอง) */
+.btn-primary{
+  background:linear-gradient(90deg,var(--accent),var(--accent-2));
+  border:none; border-radius:10px; height:44px;
+  padding:.6rem 1.1rem; font-weight:800; color:#fff;
+  box-shadow:0 6px 16px rgba(139,94,52,.25);
+}
+.btn-primary:hover{ filter:brightness(.98); color:#fff }
+ 
+/* ===== Section Title ===== */
+.section-title{
+  font-size:2rem; font-weight:800; color:var(--accent-2);
+  position:relative; padding-left:20px; margin:26px 0 22px;
+}
+.section-title::before{
+  content:""; position:absolute; left:0; top:0; width:6px; height:100%;
+  background:linear-gradient(to bottom,var(--accent),var(--accent-3));
+  border-radius:3px;
+}
+.section-title i{ color:var(--accent); margin-right:.5rem }
+ 
+/* ให้ badge เข้าธีม */
+.badge.bg-primary{ background:var(--accent) !important }
+.badge{ border-radius:999px }
+ 
+/* ===== House card ===== */
+.house-card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:16px;
+  box-shadow:0 8px 22px var(--shadow-light);
+  overflow:hidden; transition:.3s;
+}
+.house-card:hover{ transform:translateY(-8px); box-shadow:0 14px 30px var(--shadow-medium) }
+.house-card img{ height:220px; object-fit:cover; width:100%; transition:transform .5s }
+.house-card:hover img{ transform:scale(1.05) }
+.house-card .info{ padding:22px }
+.house-card h3{ color:var(--ink); font-weight:700 }
+.house-card .price{ color:var(--accent-2); font-weight:800 }
+.house-card p{ color:var(--muted) }
+.house-card p i{ color:var(--accent) }
+ 
+/* ปุ่มดูรายละเอียด */
+.btn-detail{
+  background:linear-gradient(90deg,var(--accent),var(--accent-2));
+  border:none; border-radius:10px; padding:12px 20px; color:#fff;
+  box-shadow:0 6px 16px rgba(139,94,52,.25); font-weight:700; text-decoration:none;
+}
+.btn-detail:hover{ filter:brightness(.98); color:#fff; text-decoration:none }
+ 
+/* ===== Pagination ===== */
+.pagination{ gap:10px; margin:40px 0 24px; flex-wrap:wrap; justify-content:center }
+.pagination a{
+  display:inline-flex; align-items:center; background:var(--card);
+  color:var(--ink-2); text-decoration:none; border:1px solid var(--border);
+  border-radius:10px; padding:10px 16px; box-shadow:0 4px 12px var(--shadow-light);
+  font-weight:700; transition:.2s;
+}
+.pagination a:hover{ background:linear-gradient(90deg,var(--accent),var(--accent-2)); color:#fff }
+.pagination a.active{ background:linear-gradient(90deg,var(--accent),var(--accent-2)); color:#fff }
+ 
+/* ===== No results ===== */
+.no-results{
+  background:var(--card); border:1px solid var(--border); border-radius:16px;
+  box-shadow:0 10px 24px var(--shadow-light); color:var(--ink-2);
+}
+.no-results i{ color:var(--accent) }
+.no-results a{ color:var(--accent) }
+.no-results a:hover{ color:var(--accent-2) }
+/* ================= Footer Styles ================= */
+.footer-cream {
+  background: linear-gradient(135deg, var(--cream) 0%, #e8dcc8 100%);
+  color: var(--ink);
+  margin-top: 80px;
+  border-top: 3px solid var(--accent-3);
+  box-shadow: 0 -4px 20px var(--shadow-light);
+}
+ 
+.footer-heading {
+  color: var(--accent-2);
+  font-weight: 700;
+  font-size: 1.1rem;
+  margin-bottom: 1.5rem;
+  position: relative;
+  padding-bottom: 10px;
+}
+ 
+.footer-heading::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 40px;
+  height: 3px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-3));
+  border-radius: 2px;
+}
+ 
+.footer-text {
+  color: var(--ink-2);
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+ 
+/* Social Links */
+.social-links {
+  display: flex;
+  gap: 12px;
+  margin-top: 15px;
+}
+ 
+.social-icon {
+  width: 40px;
+  height: 40px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent);
+  font-size: 18px;
+  transition: all 0.3s ease;
+  text-decoration: none;
+}
+ 
+.social-icon:hover {
+  background: var(--accent);
+  color: #fff;
+  transform: translateY(-3px);
+  box-shadow: 0 5px 15px rgba(139, 94, 52, 0.25);
+}
+ 
+/* Footer Links */
+.footer-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+ 
+.footer-links li {
+  margin-bottom: 12px;
+}
+ 
+.footer-links a {
+  color: var(--ink-2);
+  text-decoration: none;
+  font-size: 0.95rem;
+  transition: all 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+}
+ 
+.footer-links a:hover {
+  color: var(--accent);
+  padding-left: 5px;
+}
+ 
+.footer-links a i {
+  font-size: 0.75rem;
+  opacity: 0.7;
+}
+ 
+/* Footer Contact */
+.footer-contact {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+ 
+.footer-contact li {
+  display: flex;
+  align-items: start;
+  margin-bottom: 15px;
+  color: var(--ink-2);
+  font-size: 0.95rem;
+}
+ 
+.footer-contact li i {
+  color: var(--accent);
+  font-size: 1rem;
+  min-width: 20px;
+  margin-top: 3px;
+}
+ 
+/* Footer Divider */
+.footer-divider {
+  border: none;
+  border-top: 1px solid var(--border);
+  opacity: 0.5;
+}
+ 
+/* Footer Bottom */
+.footer-copyright {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+ 
+.footer-bottom-link {
+  color: var(--ink-2);
+  text-decoration: none;
+  margin: 0 5px;
+  transition: color 0.3s ease;
+}
+ 
+.footer-bottom-link:hover {
+  color: var(--accent);
+}
+ 
+/* Payment Methods */
+.payment-methods {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+ 
+.payment-icon {
+  font-size: 1.5rem;
+  color: var(--accent-3);
+  transition: all 0.3s ease;
+}
+ 
+.payment-icon:hover {
+  color: var(--accent);
+  transform: scale(1.1);
+}
+ 
+/* Responsive */
+@media (max-width: 768px) {
+  .footer-cream {
+    margin-top: 50px;
+  }
+ 
+  .footer-heading {
+    font-size: 1rem;
+    margin-bottom: 1rem;
+  }
+ 
+  .social-links {
+    justify-content: start;
+  }
+ 
+  .payment-methods {
+    justify-content: center;
+  }
+ 
+  .footer-copyright {
+    font-size: 0.85rem;
+  }
+}
+ 
+@media (min-width: 769px) and (max-width: 991px) {
+  .payment-methods {
+    justify-content: flex-end;
+  }
+}
+ 
+ 
+/* ===== Responsive ===== */
+@media (max-width:768px){
+  .section-title{ font-size:1.7rem }
+  .search-card{ padding:16px }
+  .house-card .info{ padding:18px }
+}
+/* ====== Cream–Caramel Theme (match home.jsp) ====== */
+:root{
+  --cream:#efe7d7; --bg:#f7f3ea; --card:#fffdfa;
+  --ink:#2e2a24; --ink-2:#4b463f; --muted:#7b746b;
+  --accent:#8b5e34; --accent-2:#6f4726; --accent-3:#c49a6c;
+  --border:rgba(77,56,34,.12);
+  --shadow-light:rgba(0,0,0,.05); --shadow-medium:rgba(0,0,0,.12);
+}
+ 
+*{ box-sizing:border-box }
+ 
+/* ===== Page background ===== */
+body{
+  min-height:100vh;
+  margin:0; padding:0;
+  font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background:
+    radial-gradient(1200px 600px at -20% -10%, rgba(139,94,52,.06), transparent 60%),
+    radial-gradient(900px 500px at 120% 110%, rgba(139,94,52,.06), transparent 60%),
+    var(--bg);
+  color:var(--ink-2);
+}
+ 
+/* ===== Navbar (override .navbar เดิมให้เป็นโทนครีม) ===== */
+.navbar{
+  background:var(--cream) !important;
+  border-bottom:1px solid var(--border);
+  box-shadow:0 2px 12px var(--shadow-light);
+  padding:12px 0;
+}
+.navbar-brand{
+  font-weight:800; font-size:32px; letter-spacing:.3rem; color:var(--ink) !important;
+}
+.navbar .nav-link{
+  color:var(--ink-2) !important;
+  font-weight:600; border-radius:8px; padding:1rem .9rem !important;
+  transition:.2s;
+}
+.navbar .nav-link:hover{ background:rgba(0,0,0,.05) }
+.navbar .dropdown-menu{ border-radius:10px }
+ 
+/* ===== Container width ===== */
+.container{ max-width:1200px }
+ 
+/* ===== Filter/Search box -> ครีมการ์ดเหมือน home ===== */
+.filter-box{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:20px;
+  box-shadow:0 16px 35px var(--shadow-medium);
+  margin-bottom:28px;
+  transition:transform .25s, box-shadow .25s;
+}
+.filter-box:hover{ transform:translateY(-4px); box-shadow:0 20px 42px var(--shadow-medium) }
+.filter-box h2{
+  color:var(--accent-2); font-weight:800; font-size:1.1rem;
+  margin:0 0 12px 0; padding:0; border:0;
+}
+.filter-box h2 i{ color:var(--accent); margin-right:.5rem }
+ 
+/* form controls */
+.form-label{ font-weight:700; color:var(--ink); margin-bottom:.45rem }
+.form-select,.form-control{
+  border:1px solid var(--border); border-radius:10px; height:44px;
+  padding:.45rem .75rem; background:#fffefb; color:var(--ink-2);
+  transition:border-color .2s, box-shadow .2s, background .2s;
+}
+.form-select:focus,.form-control:focus{
+  border-color:var(--accent-3); background:#fff;
+  box-shadow:0 0 0 3px rgba(196,154,108,.25);
+}
+ 
+/* ปุ่มหลัก */
+.btn-primary,
+.filter-box .btn.btn-primary,
+.filter-box .btn[type="submit"]{
+  background:linear-gradient(90deg,var(--accent),var(--accent-2));
+  border:none; border-radius:10px; height:44px;
+  padding:.6rem 1.1rem; font-weight:800; color:#fff;
+  box-shadow:0 6px 16px rgba(139,94,52,.25);
+}
+.btn-primary:hover,
+.filter-box .btn[type="submit"]:hover{ filter:brightness(.98); color:#fff }
+ 
+/* ===== Section Title ===== */
+.section-title{
+  font-size:2rem; font-weight:800; color:var(--accent-2);
+  position:relative; padding-left:20px; margin:26px 0 22px;
+}
+.section-title::before{
+  content:""; position:absolute; left:0; top:0; width:6px; height:100%;
+  background:linear-gradient(to bottom,var(--accent),var(--accent-3));
+  border-radius:3px;
+}
+.section-title i{ color:var(--accent); margin-right:.5rem }
+.badge{ background:var(--accent); }
+ 
+/* ===== House card ===== */
+.house-card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:16px;
+  box-shadow:0 8px 22px var(--shadow-light);
+  overflow:hidden; transition:.3s;
+}
+.house-card:hover{ transform:translateY(-8px); box-shadow:0 14px 30px var(--shadow-medium) }
+.house-card img{ height:220px; object-fit:cover; width:100%; transition:transform .5s }
+.house-card:hover img{ transform:scale(1.05) }
+.house-card .info{ padding:22px }
+.house-card h3{ color:var(--ink); font-weight:700 }
+.house-card .price{ color:var(--accent-2); font-weight:800 }
+.house-card p{ color:var(--muted) }
+.house-card p i{ color:var(--accent) }
+ 
+/* ปุ่มดูรายละเอียด */
+.btn-detail{
+  background:linear-gradient(90deg,var(--accent),var(--accent-2));
+  border:none; border-radius:10px; padding:12px 20px; color:#fff;
+  box-shadow:0 6px 16px rgba(139,94,52,.25); font-weight:700; text-decoration:none;
+}
+.btn-detail:hover{ filter:brightness(.98); color:#fff; text-decoration:none }
+ 
+/* ===== Pagination ===== */
+.pagination{ gap:10px; margin:40px 0 24px; flex-wrap:wrap; justify-content:center }
+.pagination a{
+  display:inline-flex; align-items:center;
+  background:var(--card); color:var(--ink-2); text-decoration:none;
+  border:1px solid var(--border); border-radius:10px; padding:10px 16px;
+  box-shadow:0 4px 12px var(--shadow-light); font-weight:700; transition:.2s;
+}
+.pagination a:hover{ background:linear-gradient(90deg,var(--accent),var(--accent-2)); color:#fff }
+.pagination a.active{ background:linear-gradient(90deg,var(--accent),var(--accent-2)); color:#fff }
+ 
+/* ===== No results ===== */
+.no-results{
+  background:var(--card); border:1px solid var(--border); border-radius:16px;
+  box-shadow:0 10px 24px var(--shadow-light); color:var(--ink-2);
+}
+.no-results i{ color:var(--accent) }
+.no-results a{ color:var(--accent) }
+.no-results a:hover{ color:var(--accent-2) }
+ 
+/* ===== Footer (override ของเดิม) ===== */
+footer,
+footer.bg-dark{
+  background:var(--cream) !important;
+  color:var(--ink) !important;
+  padding:30px 0; margin-top:60px; border-top:1px solid var(--border);
+}
+footer a{ color:var(--ink); text-decoration:none }
+footer a:hover{ opacity:.85 }
+ 
+/* ===== Responsive ===== */
+@media (max-width:768px){
+  .section-title{ font-size:1.7rem }
+  .filter-box{ padding:16px }
+  .house-card .info{ padding:18px }
+}
+/* ===== FIX: ฟื้น layout กริดแบบเดิมของรายการบ้าน ===== */
+ 
+/* ให้เป็นกริดหลายคอลัมน์ตามขนาดจอ */
+.house-list{
+  display:grid !important;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  margin-bottom: 40px;
+}
+ 
+/* จำนวนคอลัมน์ลดตามจอ */
+@media (max-width: 1200px){ .house-list{ grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 992px){  .house-list{ grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 576px){  .house-list{ grid-template-columns: 1fr; } }
+ 
+/* ปรับการ์ดให้กระชับและสูงเท่ากัน */
+.house-card{
+  height:100%;
+  display:flex; flex-direction:column;
+}
+.house-card img{
+  height: 200px;           /* ลดความสูงรูปให้พอดีกริด */
+  object-fit: cover;
+}
+.house-card .info{
+  padding: 16px 18px;      /* ลด padding ให้ไม่ดูใหญ่เกิน */
+}
+ 
+/* ตัวอักษรให้พอดี */
+.house-card h3{ font-size: 1.06rem; line-height: 1.35; margin-bottom: 8px; }
+.house-card .price{ font-size: 1.1rem; margin-bottom: 10px; }
+ 
+/* ปุ่มอยู่ล่างการ์ดและกว้างเต็มใบ */
+.btn-detail{
+  margin-top: auto;        /* ดันปุ่มไปด้านล่างการ์ด */
+  width: 100%;
+  padding: 10px 16px;
+  border-radius: 10px;
+}
+ 
+/* เว้นหัวข้อกับกริดให้พอดี */
+.section-title{ margin: 22px 0 18px; }
+/* ===== Layout: 3 การ์ดต่อแถว ===== */
+.house-list {
+  display: grid !important;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-bottom: 40px;
+}
+ 
+@media (max-width: 992px) {
+  .house-list { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 576px) {
+  .house-list { grid-template-columns: 1fr; }
+}
+ 
+/* ปรับขนาดภาพและการ์ดให้นุ่มนวลพอดี */
+.house-card {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+.house-card img {
+  height: 200px;
+  object-fit: cover;
+}
+.house-card .info {
+  flex: 1;
+  padding: 18px 20px;
+}
+/* ===== ซ่อน Badge จำนวนบ้าน ===== */
+.section-title .badge {
+  display: none !important;
+}
+ 
+/* ===== Layout: 4 การ์ดต่อแถว (ขนาดเล็กลง) ===== */
+.house-list,
+.row.g-4 {
+  display: grid !important;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  margin-bottom: 40px;
+}
+ 
+/* Responsive: ปรับจำนวนคอลัมน์ตามขนาดจอ */
+@media (max-width: 1200px) {
+  .house-list,
+  .row.g-4 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+ 
+@media (max-width: 992px) {
+  .house-list,
+  .row.g-4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+ 
+@media (max-width: 576px) {
+  .house-list,
+  .row.g-4 {
+    grid-template-columns: 1fr;
+  }
+}
+ 
+/* ===== ปรับการ์ดให้เล็กและกระชับลง ===== */
+.house-card {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 6px 16px var(--shadow-light);
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+ 
+.house-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 24px var(--shadow-medium);
+}
+ 
+/* ลดขนาดรูปภาพ */
+.house-card img {
+  height: 180px !important;
+  object-fit: cover;
+  transition: transform 0.5s;
+}
+ 
+.house-card:hover img {
+  transform: scale(1.05);
+}
+ 
+/* ลด padding ภายในการ์ด */
+.house-card .info {
+  flex: 1;
+  padding: 14px 16px !important;
+}
+ 
+/* ลดขนาดหัวข้อ */
+.house-card h3 {
+  font-size: 0.95rem !important;
+  line-height: 1.3;
+  margin-bottom: 8px !important;
+  color: var(--ink);
+  font-weight: 700;
+}
+ 
+/* ลดขนาดราคา */
+.house-card .price {
+  font-size: 1rem !important;
+  margin-bottom: 8px !important;
+  color: var(--accent-2);
+  font-weight: 800;
+}
+ 
+/* ลดขนาดที่อยู่ */
+.house-card p {
+  font-size: 0.85rem !important;
+  color: var(--muted);
+  margin-bottom: 0 !important;
+  line-height: 1.4;
+}
+ 
+.house-card p i {
+  color: var(--accent);
+  font-size: 0.8rem;
+}
+ 
+/* ปรับปุ่มให้เล็กลง */
+.house-card .btn-detail {
+  margin-top: auto;
+  width: 100%;
+  padding: 8px 14px !important;
+  font-size: 0.9rem !important;
+  border-radius: 8px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  color: #fff;
+  border: none;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 4px 10px rgba(139, 94, 52, 0.25);
+  transition: all 0.3s ease;
+}
+ 
+.house-card .btn-detail:hover {
+  filter: brightness(0.98);
+  color: #fff;
+  text-decoration: none;
+}
+ 
+/* ลด padding ของ wrapper ปุ่ม */
+.house-card > div:last-child {
+  padding: 0 16px 14px 16px !important;
+}
+ 
+/* ===== ปรับหัวข้อหน้า ===== */
+.section-title {
+  font-size: 1.6rem !important;
+  margin: 20px 0 18px !important;
+}
+ 
+.section-title i {
+  font-size: 1.4rem;
+}
+ 
+/* ===== Override col classes ให้ไม่มีผล ===== */
+.row.g-4 > div[class*="col-"] {
+  width: 100% !important;
+  max-width: 100% !important;
+  flex: none !important;
+  padding: 0 !important;
+}
+ 
+/* ===== ปรับ search card ให้กะทัดรัด ===== */
+.search-card {
+  padding: 16px 18px !important;
+  margin-bottom: 24px !important;
+}
+ 
+.search-card .title {
+  font-size: 1rem !important;
+}
+ 
+.search-card .form-label {
+  font-size: 0.9rem;
+  margin-bottom: 0.3rem !important;
+}
+ 
+.search-card .form-select {
+  height: 38px !important;
+  font-size: 0.9rem;
+}
+ 
+.btn-search {
+  padding: 0.5rem 1rem !important;
+  font-size: 0.95rem !important;
+}
